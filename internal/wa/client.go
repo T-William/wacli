@@ -135,6 +135,10 @@ func (c *Client) Connect(ctx context.Context, opts ConnectOptions) error {
 		return nil
 	}
 
+	if note := refreshWAVersion(ctx); note != "" {
+		fmt.Fprintln(os.Stderr, note)
+	}
+
 	authed := cli.Store != nil && cli.Store.ID != nil
 	if !authed && !opts.AllowQR && opts.PairPhoneNumber == "" {
 		return fmt.Errorf("not authenticated; run `wacli auth`")
